@@ -736,14 +736,14 @@
   }
 
   window.addOverview = addOverview;
+
+  const _r = render;
+  render = function () {
+    _r();
+    addOverview();
+  };
+
+  if (typeof activeStep !== "undefined" && activeStep === "matter") {
+    addOverview();
+  }
 })();
-
-const _r = render;
-render = function () {
-  _r();
-  addOverview();
-};
-
-if (typeof activeStep !== "undefined" && activeStep === "matter") {
-  addOverview();
-}
