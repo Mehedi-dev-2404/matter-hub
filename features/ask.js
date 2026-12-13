@@ -453,10 +453,10 @@
   }
 
   window.addAsk = addAsk;
-})();
 
-const _r = render;
-render = function () {
-  _r();
-  addAsk();
-};
+  const _r = render;
+  render = function () {
+    _r();
+    addAsk();
+  };
+})();
