@@ -38,7 +38,7 @@
       }
       const box=document.createElement("div");box.id="dashStrip";box.innerHTML=h;
       const dz=document.getElementById("dropZone");
-      if(dz&&dz.parentNode===pane) dz.insertAdjacentElement("afterend",box); else pane.prepend(box);
+      pane.prepend(box);
       box.querySelectorAll(".mc").forEach(el=>el.onclick=()=>{activeStep="matter";activeMatterName=matters[+el.dataset.m].name;render();});
       box.querySelectorAll(".dot").forEach(el=>el.onclick=()=>{const p=pts[+el.dataset.p];openSourceItem(p.f.id,p.x.quote,p.x.verified,p.x.value);});
     }catch(e){console.warn("dashboard",e)}
