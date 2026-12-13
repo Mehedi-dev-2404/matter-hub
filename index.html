@@ -1581,6 +1581,28 @@ function render() {
 
 render();
 </script>
+<script>
+/* No key typed: route OpenRouter calls through this site's server (key kept on Vercel). */
+(function(){
+  const _f = window.fetch;
+  window.fetch = function(url, opts){
+    if (typeof url === "string" && url.startsWith("https://openrouter.ai/") && location.protocol.startsWith("http")) {
+      const auth = opts && opts.headers && (opts.headers.authorization || opts.headers.Authorization) || "";
+      if (auth === "Bearer __server__") {
+        const path = url.includes("/alpha/decisions") ? "decisions" : "chat";
+        return _f("/api/or?path=" + path, { method: "POST", headers: { "content-type": "application/json" }, body: opts.body });
+      }
+    }
+    return _f.apply(this, arguments);
+  };
+  if (location.protocol.startsWith("http")) {
+    apiKeyInMemory = "__server__";
+    const k = document.getElementById("apiKeyInput");
+    k.placeholder = "Optional: built-in key in use";
+    k.addEventListener("input", () => { if (!k.value.trim()) apiKeyInMemory = "__server__"; });
+  }
+})();
+</script>
 <script src="features/overview.js"></script>
 <script src="features/audit.js"></script>
 <script src="features/ask.js"></script>
