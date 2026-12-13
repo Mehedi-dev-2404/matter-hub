@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <title>Matter Hub — Legal Data Dump Classifier</title>
 <style>
   :root {
@@ -503,6 +504,45 @@
     .fact-grid { grid-template-columns: 1fr; }
     .key-input { width: 140px; }
   }
+
+  /* Light, serif-headed legal workspace */
+  :root {
+    --bg:#f9fafb; --surface:#ffffff; --surface-2:#f6f7f9; --surface-3:#eef0f4;
+    --border:#e8eaee; --border-strong:#d6d9e0; --text:#111827; --text-dim:#4b5563; --text-muted:#8a909c;
+    --invert-bg:#161b29; --invert-text:#ffffff; --radius:14px;
+    --serif:"EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
+  }
+  .topbar { height:64px; border-bottom:none; }
+  .brand { font-family:var(--serif); font-size:23px; font-weight:500; }
+  .brand-dot { width:13px; height:13px; border-radius:50%; }
+  .brand .meta-line { font-family:Inter,-apple-system,sans-serif; }
+  .key-wrap, .btn, .step-btn { border-radius:999px; }
+  .key-wrap { background:var(--surface); box-shadow:0 1px 6px rgba(17,24,39,.07); padding:6px 14px; }
+  .btn { background:var(--surface); box-shadow:0 1px 4px rgba(17,24,39,.06); padding:7px 15px; }
+  .btn:hover { border-color:#aab0bb; }
+  .btn-primary, .btn-primary:hover { background:var(--invert-bg); color:#fff; border-color:var(--invert-bg); }
+  .pipeline { background:var(--bg); border-bottom:1px solid var(--border); padding:4px 18px 12px; }
+  .step-btn { background:var(--surface); }
+  .step-btn.done:not(.active) { border-color:var(--border-strong); }
+  .workspace { gap:12px; padding:12px; grid-template-columns:260px minmax(0,1fr) 400px; }
+  .pane, .pane:last-child { border:1px solid var(--border); border-radius:18px; background:var(--surface); box-shadow:0 2px 14px rgba(17,24,39,.04); }
+  .main { background:var(--surface); padding:28px 30px 60px; }
+  .source-head { background:var(--surface); }
+  .source-head h3, .section-head h2, .card-title, .dropzone h1 { font-family:var(--serif); font-weight:500; letter-spacing:-0.01em; }
+  .source-head h3 { font-size:19px; } .section-head h2 { font-size:27px; } .card-title { font-size:20px; }
+  .source-body { color:#1f2937; }
+  .hl { background:#ffe58a; color:#111827; font-weight:600; }
+  .dropzone { background:var(--bg); border:1px dashed var(--border-strong); border-radius:20px; padding:96px 28px; }
+  .dropzone h1 { font-size:46px; line-height:1.1; margin-bottom:12px; }
+  .dropzone.compact { padding:14px 20px; border-radius:16px; } .dropzone.compact h1 { font-size:20px; }
+  .card { box-shadow:0 2px 12px rgba(17,24,39,.05); padding:18px 20px; }
+  .fact-row { border-radius:10px; background:var(--surface-2); }
+  .list-row, .side-item { border-radius:10px; }
+  .matter-select { background:var(--surface); border-radius:999px; }
+  .card .meta-line[style*="#fff"] { color:#b91c1c !important; }
+  @media (max-width:1120px) { .workspace { grid-template-columns:220px minmax(0,1fr) 320px; } }
+  @media (max-width:880px) { .brand .meta-line { display:none; } .pane, .main { min-width:0; } .pipeline { min-width:0; } .shell { max-width:100vw; overflow-x:hidden; } }
+  @media (max-width:880px) { .workspace { grid-template-columns:minmax(0,1fr); } .topbar { height:auto; flex-wrap:wrap; padding:10px 14px; } .topbar-controls { flex-wrap:wrap; } .dropzone h1 { font-size:34px; } }
 </style>
 </head>
 <body>
@@ -1226,7 +1266,7 @@ function renderDropZone(compact) {
   return `
     <div id="dropZone" class="dropzone ${compact ? "compact" : ""}" onclick="document.getElementById('fileInput').click()">
       <div>
-        <h1>Drop a data dump</h1>
+        <h1>${compact ? "Add more files" : "Drop everything in."}</h1>
         <p>Drop .eml, .txt, .docx, or a .zip of them — parsed in the browser, classified automatically.</p>
       </div>
       <div style="margin-top:${compact ? "0" : "18px"};">
